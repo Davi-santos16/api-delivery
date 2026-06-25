@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../prisma/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  customer
+  sale
+}
+
+enum DeliveryStatus {
+  processing
+  shipped
+  delivered
+}
+
+model User {
+  id String @id @default(uuid())
+  name String
+  email String
+  password String
+  role UserRole @default(customer)
+  deliveries Delivery[]
+  createdAT DateTime @default(now()) @map("created_at")
+  updatedAT DateTime? @updatedAt @map("updated_at")
+  
+
+  @@map("users")
+}
+
+model Delivery {
+  id String @id @default(uuid())
+  userId String @map("user_id")
+  description String
+  status DeliveryStatus @default(processing)
+  user User @relation(fields: [userId], references: [id])
+  logs DeliveryLog[]
+  createdAT DateTime @default(now()) @map("created_at")
+  updatedAT DateTime? @updatedAt @map("updated_at")
+
+
+  @@map("deliveries")
+}
+
+model DeliveryLog {
+  id String @id @default(uuid())
+  description String
+  deliveryId String @map("delivery_id")
+  delivery Delivery @relation(fields: [deliveryId], references: [id])
+  createdAT DateTime @default(now()) @map("created_at")
+  updatedAT DateTime? @updatedAt @map("updated_at")
+
+  @@map("delivery_logs")
+}
+
+
