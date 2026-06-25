@@ -32,7 +32,7 @@ function ensureAuthenticated(
       role,
     };
 
-    return next();
+    next()
   } catch (error) {
     throw new AppError("Invalid jwt token", 401);
   }
