@@ -5,7 +5,7 @@ import z from "zod";
 class DeliveriesStatusController {
   async update(request: Request, response: Response) {
     const paramsSchema = z.object({
-      id: z.string().uuid(),
+      id: z.uuid(),
     });
 
     const bodySchema = z.object({
@@ -19,12 +19,19 @@ class DeliveriesStatusController {
       data: {
         status,
       },
-      where:{
-        id
-      }
+      where: {
+        id,
+      },
     });
 
-    return response.json()
+    await prisma.deliveryLog.create({
+      data: {
+        deliveryId:id,
+        description: status
+      }
+    })
+
+    return response.json();
   }
 }
 
