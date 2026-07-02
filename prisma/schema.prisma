@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../prisma/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../prisma/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -56,5 +57,4 @@ model DeliveryLog {
 
   @@map("delivery_logs")
 }
-
 
